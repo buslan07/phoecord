@@ -90,6 +90,7 @@ pub mod silent_delete;
 pub mod silent_message_toggle;
 pub mod silent_typing;
 pub mod spoiler_mode;
+pub mod spotify_controls;
 pub mod spotify_share_commands;
 pub mod spotify_tweaks;
 pub mod state;
@@ -245,6 +246,16 @@ pub const I18N: &[(&str, &str, &str)] = &[
         "silent_delete",
         "ru",
         include_str!("../i18n/ru/silent_delete.ftl"),
+    ),
+    (
+        "spotify_controls",
+        "en",
+        include_str!("../i18n/en/spotify_controls.ftl"),
+    ),
+    (
+        "spotify_controls",
+        "ru",
+        include_str!("../i18n/ru/spotify_controls.ftl"),
     ),
     (
         "spotify_share_commands",
@@ -989,6 +1000,9 @@ pub fn builtin() -> Vec<Box<dyn Plugin>> {
         Box::new(server_info),
         Box::new(view_raw),
         Box::new(spotify_share_commands),
+        Box::new(spotify_controls::SpotifyControls::with_player(
+            spotify_controls::shared_player(),
+        )),
         Box::new(custom_commands),
     ];
     // The settings tab's description of each plugin's settings (2.4.2, item e).

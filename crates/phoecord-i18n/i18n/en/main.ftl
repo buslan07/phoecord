@@ -134,6 +134,7 @@ plugin-desc-gif_provider_switcher = Search GIFs on Tenor or Giphy instead of Kli
 plugin-desc-friend_invites = Create, list and revoke friend invite links with commands
 plugin-desc-petpet = Make a headpat GIF of an avatar or picture with /phoecord petpet
 plugin-desc-custom_commands = Your own text snippets with arguments, sent with a command
+plugin-desc-spotify_controls = Shows what you are listening to on Spotify and skips or pauses it (Phoenix)
 plugin-desc-spotify_share_commands = Share your current Spotify track, album or artist with a command
 plugin-desc-server_info = Show facts about a server: owner, age, boosts, channels, roles
 plugin-desc-view_raw = View the raw JSON of a message, channel, server, role or user

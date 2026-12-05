@@ -139,6 +139,7 @@ plugin-desc-gif_provider_switcher = Поиск GIF в Tenor или Giphy вме�
 plugin-desc-friend_invites = Создаёт, показывает и отзывает ссылки-приглашения в друзья командами
 plugin-desc-petpet = Делает GIF «погладь» из аватара или картинки: /phoecord petpet
 plugin-desc-custom_commands = Ваши заготовки текста с аргументами, отправляемые командой
+plugin-desc-spotify_controls = Показывает, что вы слушаете в Spotify, и переключает или ставит на паузу (Phoenix)
 plugin-desc-spotify_share_commands = Делится текущим треком, альбомом или исполнителем Spotify командой
 plugin-desc-server_info = Показывает сведения о сервере: владелец, возраст, бусты, каналы, роли
 plugin-desc-view_raw = Показывает исходный JSON сообщения, канала, сервера, роли или пользователя
