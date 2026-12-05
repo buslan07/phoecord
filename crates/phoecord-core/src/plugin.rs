@@ -644,8 +644,8 @@ pub trait Host {
     }
     /// [`Host::fetch`] with extra request headers, e.g. `("Referer", "https://...")`. Same rules as
     /// `fetch` (manifest hosts only, HTTPS, no redirects, no Discord credentials or cookies); the
-    /// host refuses hop-by-hop and credential headers (`Host`, `Authorization`, `Cookie`,
-    /// `Proxy-*`, `Connection`, `Content-Length`, `Transfer-Encoding`, `TE`, `Upgrade`,
+    /// host refuses hop-by-hop and credential headers (`Host`, `Authorization` (except to the
+    /// [`AUTHORIZED_HOSTS`]), `Cookie`, `Proxy-*`, `Connection`, `Content-Length`, `Transfer-Encoding`, `TE`, `Upgrade`,
     /// `Keep-Alive`, `Trailer`). The default (a host without it) returns `Err`.
     fn fetch_with(
         &mut self,
@@ -789,6 +789,22 @@ pub fn fetch_header_refused(name: &str) -> bool {
     n.starts_with("proxy-") || FETCH_REFUSED_HEADERS.contains(&n.as_str())
 }
 
+/// The only hosts a plugin may send an `Authorization` header to (2.3.17, SpotifyControls: the
+/// user's own Spotify token, which the plugin gets from Discord's connection route, goes to
+/// Spotify and nowhere else; owner's decision, 2026-12-05). The host must also be on the
+/// plugin's own `fetch` list. Other credential headers stay refused everywhere.
+pub const AUTHORIZED_HOSTS: &[&str] = &["api.spotify.com"];
+
+/// [`fetch_header_refused`] for a request to `host` (exact, case does not matter): the same,
+/// except that `Authorization` is let through to an [`AUTHORIZED_HOSTS`] host.
+pub fn fetch_header_refused_for(name: &str, host: &str) -> bool {
+    let sends_to_authorized = name.trim().eq_ignore_ascii_case("authorization")
+        && AUTHORIZED_HOSTS
+            .iter()
+            .any(|h| h.eq_ignore_ascii_case(host));
+    !sends_to_authorized && fetch_header_refused(name)
+}
+
 /// Whether a manifest `fetch` entry allows `host`. An entry is an exact host name, or
 /// `*.example.com`, which matches exactly one more DNS label: `123.example.com`, but not
 /// `example.com` nor `a.b.example.com`. Case does not matter.
@@ -898,6 +914,32 @@ mod tests {
         assert!(fetch_host_matches("api.example.com", "API.example.com"));
         assert!(!fetch_host_matches("api.example.com", "x.api.example.com"));
         assert!(!fetch_host_matches("*.", "a."));
+    }
+
+    #[test]
+    fn authorization_goes_only_to_the_authorized_hosts() {
+        assert!(!fetch_header_refused_for(
+            "Authorization",
+            "api.spotify.com"
+        ));
+        assert!(!fetch_header_refused_for(
+            "authorization",
+            "API.Spotify.com"
+        ));
+        for host in [
+            "open.spotify.com",
+            "x.api.spotify.com",
+            "api.spotify.com.evil.example",
+            "example.com",
+            "",
+        ] {
+            assert!(fetch_header_refused_for("Authorization", host), "{host}");
+        }
+        // Nothing else is let through, there either.
+        for n in ["Cookie", "Host", "Proxy-Authorization", "TE"] {
+            assert!(fetch_header_refused_for(n, "api.spotify.com"), "{n}");
+        }
+        assert!(!fetch_header_refused_for("Referer", "example.com"));
     }
 
     #[test]

@@ -155,7 +155,8 @@ impl Net {
     }
 
     /// [`Net::fetch`] with the caller's extra request headers. Hop-by-hop and credential
-    /// headers are refused before anything is sent (`phoecord_core::plugin::fetch_header_refused`).
+    /// headers are refused before anything is sent (`phoecord_core::plugin::fetch_header_refused_for`;
+    /// `Authorization` goes only to `api.spotify.com`).
     pub fn fetch_with(
         &self,
         allowed: &[String],
@@ -168,7 +169,7 @@ impl Net {
         let method = to_method(net_rules::check_method(method)?);
         let url = net_rules::fetch_target(allowed, url)?;
         let mut headers = HeaderMap::new();
-        for (n, v) in net_rules::fetch_headers(extra)? {
+        for (n, v) in net_rules::fetch_headers(&url.host, extra)? {
             let name = HeaderName::from_bytes(n.as_bytes())
                 .map_err(|_| format!("bad header name {n:?}"))?;
             let value =

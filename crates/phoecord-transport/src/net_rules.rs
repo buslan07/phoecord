@@ -11,7 +11,8 @@
 //! * [`NetState::begin_rest`] / [`NetState::end_rest`]: one Discord API call from the session's
 //!   point of view (route checks, limits, the headers to send, what the answer teaches).
 //! * `fetch`: [`fetch_target`] (HTTPS on port 443 to a host on the plugin's list only) and
-//!   [`fetch_headers`] (the caller's extra headers, credential and hop-by-hop ones refused).
+//!   [`fetch_headers`] (the caller's extra headers, credential and hop-by-hop ones refused;
+//!   `Authorization` only to `api.spotify.com`).
 //! * Bodies and answers: [`encode_body`], [`multipart`], [`response`], and the size limits.
 //!
 //! [`Network`]: crate::host::Network
@@ -549,13 +550,14 @@ pub fn fetch_target(allowed: &[String], url: &str) -> Result<FetchUrl, String> {
     Ok(url)
 }
 
-/// The headers of a `fetch`: [`FETCH_USER_AGENT`], then the caller's `extra` (lowercase names).
-/// Hop-by-hop and credential headers (`phoecord_core::plugin::fetch_header_refused`), names that
-/// are not HTTP tokens and values with control characters are refused before anything is sent.
-pub fn fetch_headers(extra: &[(&str, &str)]) -> Result<Vec<(String, String)>, String> {
+/// The headers of a `fetch` to `host`: [`FETCH_USER_AGENT`], then the caller's `extra` (lowercase
+/// names). Hop-by-hop and credential headers (`phoecord_core::plugin::fetch_header_refused_for`:
+/// `Authorization` goes only to an authorized host), names that are not HTTP tokens and values
+/// with control characters are refused before anything is sent.
+pub fn fetch_headers(host: &str, extra: &[(&str, &str)]) -> Result<Vec<(String, String)>, String> {
     let mut out = vec![("user-agent".to_string(), FETCH_USER_AGENT.to_string())];
     for (name, value) in extra {
-        if phoecord_core::plugin::fetch_header_refused(name) {
+        if phoecord_core::plugin::fetch_header_refused_for(name, host) {
             return Err(format!("header {name:?} may not be set by a plugin"));
         }
         let n = name.trim().to_ascii_lowercase();
@@ -710,7 +712,7 @@ mod tests {
 
     #[test]
     fn fetch_headers_refuse_credentials_and_bad_values() {
-        let h = fetch_headers(&[("X-Quest", "1")]).unwrap();
+        let h = fetch_headers("api.example.com", &[("X-Quest", "1")]).unwrap();
         assert_eq!(h[0], ("user-agent".into(), FETCH_USER_AGENT.into()));
         assert_eq!(h[1], ("x-quest".into(), "1".into()));
         for name in [
@@ -720,16 +722,21 @@ mod tests {
             "Proxy-Authorization",
             "TE",
         ] {
-            let e = fetch_headers(&[(name, "x")]).unwrap_err();
+            let e = fetch_headers("api.example.com", &[(name, "x")]).unwrap_err();
             assert!(e.contains("may not be set"), "{name}: {e}");
         }
+        // The one exception: a bearer token to Spotify (2.3.17), and to no one else.
+        let h = fetch_headers("api.spotify.com", &[("Authorization", "Bearer t")]).unwrap();
+        assert!(h.contains(&("authorization".into(), "Bearer t".into())));
+        assert!(fetch_headers("open.spotify.com", &[("Authorization", "Bearer t")]).is_err());
+        assert!(fetch_headers("api.spotify.com", &[("Cookie", "a=b")]).is_err());
         assert!(
-            fetch_headers(&[("X-Bad", "a\r\nb")])
+            fetch_headers("api.example.com", &[("X-Bad", "a\r\nb")])
                 .unwrap_err()
                 .contains("bad value")
         );
         assert!(
-            fetch_headers(&[("a b", "x")])
+            fetch_headers("api.example.com", &[("a b", "x")])
                 .unwrap_err()
                 .contains("bad header name")
         );

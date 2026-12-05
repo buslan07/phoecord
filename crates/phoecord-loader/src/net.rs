@@ -267,7 +267,7 @@ impl Network for LoaderNet {
         no_upstream(upstream)?;
         let method = net_rules::check_method(method)?;
         let target = net_rules::fetch_target(allowed, url)?;
-        let headers = net_rules::fetch_headers(headers)?;
+        let headers = net_rules::fetch_headers(&target.host, headers)?;
         let json = net_rules::encode_body(body)?;
         let (status, h, b) = self.run(
             method,
