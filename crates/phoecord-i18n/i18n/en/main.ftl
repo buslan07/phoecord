@@ -936,6 +936,9 @@ phoenix-translate-from = Translated from { $language }
 phoenix-translate-failed = Could not translate: { $error }
 phoenix-translate-dismiss = Dismiss
 phoenix-translate-button = Translate
+phoenix-spotify-previous = Previous
+phoenix-spotify-toggle = Play / pause
+phoenix-spotify-next = Next
 # Phoenix: MessageLogger on the message row (task 2.4.9)
 phoenix-row-history = History ({ $count })
 phoenix-row-hide-history = Hide history

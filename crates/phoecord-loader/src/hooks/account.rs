@@ -52,6 +52,33 @@ pub(crate) const TIMER_ROOM: f32 = 22.0;
 /// Set at start when the call timer is wanted: the card then leaves [`TIMER_ROOM`] under it.
 static TIMER_RESERVED: AtomicBool = AtomicBool::new(false);
 
+/// The height of SpotifyControls' card (2.3.17), which sits above the timer's row.
+pub(crate) const PLAYER_ROOM: f32 = 84.0;
+/// Set at start when the player is wanted: the card then leaves [`PLAYER_ROOM`] under it.
+static PLAYER_RESERVED: AtomicBool = AtomicBool::new(false);
+
+/// Leaves room for SpotifyControls' card (2.3.17) between the panel (and the timer's row) and
+/// the quick toggles' card.
+pub fn reserve_for_player() {
+    PLAYER_RESERVED.store(true, Ordering::Release);
+}
+
+/// Where SpotifyControls' card sits: on the panel's left edge, above the call timer's row when
+/// that is on.
+pub fn player_at() -> Placement {
+    let timer = if TIMER_RESERVED.load(Ordering::Acquire) {
+        TIMER_ROOM
+    } else {
+        0.0
+    };
+    Placement {
+        top: PANEL_INSET + PANEL_HEIGHT + timer,
+        right: PANEL_INSET,
+        from_bottom: true,
+        from_left: true,
+    }
+}
+
 /// Leaves room for the call timer's row between the panel and the card (2.3.16), so that the
 /// two never cover each other.
 pub fn reserve_for_timer() {
@@ -60,12 +87,15 @@ pub fn reserve_for_timer() {
 
 /// The card sits on the panel's left edge, a gap above it (and above the timer's row, if any).
 pub fn card_at() -> Placement {
-    card_placement(TIMER_RESERVED.load(Ordering::Acquire))
+    card_placement(
+        TIMER_RESERVED.load(Ordering::Acquire),
+        PLAYER_RESERVED.load(Ordering::Acquire),
+    )
 }
 
-/// [`card_at`] with the timer's room given.
-fn card_placement(timer: bool) -> Placement {
-    let room = if timer { TIMER_ROOM } else { 0.0 };
+/// [`card_at`] with the rows' rooms given.
+fn card_placement(timer: bool, player: bool) -> Placement {
+    let room = if timer { TIMER_ROOM } else { 0.0 } + if player { PLAYER_ROOM } else { 0.0 };
     Placement {
         top: PANEL_INSET + PANEL_HEIGHT + PANEL_INSET + room,
         right: PANEL_INSET,
@@ -207,8 +237,12 @@ mod tests {
     #[test]
     fn the_card_moves_up_by_the_timers_row_when_it_is_reserved() {
         assert_eq!(
-            card_placement(true).top,
-            card_placement(false).top + TIMER_ROOM
+            card_placement(true, false).top,
+            card_placement(false, false).top + TIMER_ROOM
+        );
+        assert_eq!(
+            card_placement(true, true).top,
+            card_placement(false, false).top + TIMER_ROOM + PLAYER_ROOM
         );
     }
     use crate::found::View;

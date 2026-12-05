@@ -167,7 +167,7 @@ The 29 🎨 plugins of v1.0 (RoleColorEverywhere moved to 1.x, 3.2.3, ruling 202
 | SilentMessageToggle | Button for silent messages | 🌐 + 🎨 | v1.0 | done: data and `/phoecord silent` / 2 (chat bar button) |
 | SilentTyping | Hide that you are typing | 🌐 Network | v1.0 | done |
 | SortFriendRequests | Sort friend requests by date | 🎨 UI | 1.x | 3.2.3 |
-| SpotifyControls | Spotify player above the account panel | 🎨 UI | v1.0 | 2 |
+| SpotifyControls | Spotify player above the account panel | 🎨 UI | v1.0 | done: 2.3.17: a card with the track and previous / play-pause / next above the account panel in an in-process launch on Phoenix (`[plugins.spotify_controls]`, off by default; Spotify Premium and a linked account; not checked live) / 2 (progress bar, volume; other transports) |
 | SpotifyCrack | Free listen-along, no auto-pause | ⛔ N/A | — | Spotify-side, out of scope |
 | SpotifyShareCommands | /track, /album, /artist commands | 🌐 Network | v1.0 | done — `/phoecord track`, `album`, `artist` |
 | StartupTimings | Startup timings in settings | ♻️ Replaced | — | PhoeCord status in its settings tab |

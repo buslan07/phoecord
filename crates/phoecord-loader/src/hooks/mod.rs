@@ -109,6 +109,7 @@ pub mod settings_sidebar;
 #[cfg(all(windows, target_arch = "x86_64"))]
 pub mod settings_title;
 /// Layout and colours of a `div` of PhoeCord's own (task 2.3.24).
+pub mod spotify_controls;
 pub mod style;
 pub mod switch;
 /// The live theme palette (task 2.3.1): [`theme::write_theme`] writes a loaded theme into it.
