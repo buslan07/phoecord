@@ -304,6 +304,10 @@ unsafe extern "C-unwind" fn area(out: usize, div: usize, args: *const Captures) 
     returned
 }
 
+/// Where the transition says whether the folder's servers are drawn at all, after its two progress
+/// values.
+const SHOWN: usize = 8;
+
 /// The folder's open transition, settled at its end. The client keeps one for the folder in the
 /// list and in the column, so it is always told that the folder is open, and each drawer gets what
 /// it asked for.
@@ -325,7 +329,15 @@ unsafe extern "C-unwind" fn transition(
     };
     if ours && returned != 0 {
         // SAFETY: the locator found the transition writing these fields of what it returns.
-        unsafe { server_row::settle(returned, open & 0xFF != 0) };
+        unsafe {
+            server_row::settle(returned, open & 0xFF != 0);
+            // The client draws a server's icon in one place: small in a closed folder or in an open
+            // folder's server area. It goes by the first progress value of whoever drew the folder
+            // last, which is the list. So the list says the icons are in the area, which it makes
+            // too and `area` hides, and only its second value has the folder closed.
+            (returned as *mut f32).write_unaligned(1.0);
+            ((returned + SHOWN) as *mut u8).write(1);
+        }
     }
     returned
 }
@@ -622,7 +634,8 @@ fn keep_left(over: &Style, rail: f32) {
 }
 
 /// Hides all of the folder `element` but its server area, whose boxed `Interactivity` is `area`.
-/// The drawer stacks a backdrop, the folder's tile and the area in a column inside the entry.
+/// The drawer stacks a backdrop, the folder's tile and the area in a column inside the entry. The
+/// area lies there itself or wrapped in the column's one part that is not a `Div`.
 ///
 /// # Safety
 /// `element` is live and no one else touches it during the call.
@@ -635,12 +648,11 @@ unsafe fn only_servers(live: &Live, element: &Element, area: usize) -> Option<()
             |div: usize| ((div + found.rules.div.interactivity) as *const usize).read_unaligned();
         let entry = div(element)?;
         let column = div(children(entry as *mut u8)?.first()?)?;
-        let parts: Vec<usize> = children(column as *mut u8)?
-            .iter()
-            .filter_map(div)
-            .collect();
+        let all = children(column as *mut u8)?;
+        let parts: Vec<usize> = all.iter().filter_map(div).collect();
+        let bare = parts.iter().any(|&part| interactivity(part) == area);
         // Without it in sight the folder stays: nothing must hide the servers.
-        if area == 0 || !parts.iter().any(|&part| interactivity(part) == area) {
+        if area == 0 || !(bare || all.len() == parts.len() + 1) {
             return None;
         }
         for part in parts {
