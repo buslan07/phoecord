@@ -50,6 +50,7 @@ All notable changes to the project ([Keep a Changelog](https://keepachangelog.co
 - Android: KeepBluetoothQuality (off by default): when Discord holds the phone in call mode while you are in no call, a Bluetooth headset drops to its mono call quality. With the plugin on, PhoeCord sets the audio back to normal after a few seconds; in a call nothing changes. Not tried on a phone yet.
 - Windows: a click on KeywordNotify's notification opens the message, and on RelationshipNotifier's about a person their profile, in the Discord it came from. For plugins: `Host::notify_with_link`, a notification with a channel, message or profile link. Linux and macOS show the same notification, a click does nothing there, as before. Not seen live yet.
 - macOS: with `PHOECORD_MAC_TRY=message_alerts` PhoeCord lets message alerts (toast and sound) through on an account the client holds them back for, as on Windows and Linux. Your notification settings, mutes and Do Not Disturb stay as they are.
+- Arabic (`ar`): the installer window, the pages inside Discord, the plugins, the command line and the Windows setup. Chosen from the system's language, with "العربية" in the language pickers or with `--lang ar`. Asked for by AljhnLord (#1653).
 
 ### Fixed
 

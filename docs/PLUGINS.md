@@ -17,7 +17,7 @@ Visual plugins and panels are in scope, not only network ones: every 🎨 plugin
 
 **On by default:** `no_track`, as in Vencord, and since 1.6.1 `global_badges` (PhoeCord's own badges). Since 1.6.19 `usrbg` (PhoeCord's own banners). Since 1.6.13 also three that only repair mistakes of Discord's own: `sticker_server_icons`, `fix_codeblock_gap` and `valid_reply`. On Android `message_logger` is on too. Everything else is off until the user turns it on.
 
-**Language:** a plugin's notifications and `/phoecord` answers speak the user's language (English, Russian, Polish, Spanish, Turkish or Indonesian) through `Host::t` and the plugin's own `.ftl` bundle; how a plugin adds strings is in [`PORTING_PLUGINS.md`](PORTING_PLUGINS.md) §3.3. Translated so far: the `/phoecord` command itself (`plugins`, `toggle`, the "plugin is off" answer), RelationshipNotifier and BetterSessions (alert, `/phoecord sessions` and the sessions window). The other plugins' `/phoecord` answers stay English: translating them is not planned (owner's ruling, 2026-11-25).
+**Language:** a plugin's notifications and `/phoecord` answers speak the user's language (English, Russian, Polish, Spanish, Turkish, Indonesian or Arabic) through `Host::t` and the plugin's own `.ftl` bundle; how a plugin adds strings is in [`PORTING_PLUGINS.md`](PORTING_PLUGINS.md) §3.3. Translated so far: the `/phoecord` command itself (`plugins`, `toggle`, the "plugin is off" answer), RelationshipNotifier and BetterSessions (alert, `/phoecord sessions` and the sessions window). The other plugins' `/phoecord` answers stay English: translating them is not planned (owner's ruling, 2026-11-25).
 
 | Layer | What it means | Count |
 |:---|:---|---:|

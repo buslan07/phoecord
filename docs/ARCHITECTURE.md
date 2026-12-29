@@ -411,7 +411,7 @@ Which entry points and UI features run is decided in one place, `phoecord_loader
 
 ## Localization
 
-The app ships in **English** first; **Russian** is the full translation (ROADMAP 1.7), **Polish** (1.0.8), **Spanish** (1.4.1), **Turkish** (1.5.6) and **Indonesian** are community translations that may be partial. Docs and code comments stay English-only.
+The app ships in **English** first; **Russian** is the full translation (ROADMAP 1.7), **Polish** (1.0.8), **Spanish** (1.4.1), **Turkish** (1.5.6), **Indonesian** and **Arabic** are community translations that may be partial. Docs and code comments stay English-only.
 
 - Format: [Fluent](https://projectfluent.org/) (`fluent-bundle`), `.ftl` files per language (`en`, `ru`, `pl`, `es`, `tr`, `id`): `crates/phoecord-i18n/i18n/<lang>/main.ftl` for the app, `crates/phoecord-plugins/i18n/<lang>/<plugin id>.ftl` for the built-in plugins.
 - Language choice: `language` in `config.toml`, defaulting to the OS language, falling back to English for any missing key.
