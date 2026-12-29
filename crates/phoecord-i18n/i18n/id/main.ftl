@@ -79,7 +79,7 @@ cli-help-options = Opsi
 cli-help-arguments = Argumen
 cli-help-help = Tampilkan bantuan
 cli-help-version = Tampilkan versi
-cli-arg-lang = Bahasa antarmuka: en, ru, pl, es, tr atau id (bawaan: `language` di config.toml, lalu bahasa sistem operasi)
+cli-arg-lang = Bahasa antarmuka: en, ru, pl, es, tr, id atau ar (bawaan: `language` di config.toml, lalu bahasa sistem operasi)
 cli-arg-log-n = Jumlah entri yang ditampilkan (bawaan 20)
 
 # CLI: run, launch

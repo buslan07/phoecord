@@ -11,6 +11,7 @@ pub const LANGUAGES: &[(&str, &str)] = &[
     ("es", "Español"),
     ("tr", "Türkçe"),
     ("id", "Bahasa Indonesia"),
+    ("ar", "العربية"),
 ];
 
 /// The entries of the language list: "System" (nothing saved, the OS language), then
