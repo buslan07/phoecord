@@ -256,8 +256,8 @@ mod testutil;
 
 /// The built-in plugins' own strings as `(plugin id, language, Fluent text)`: one file per plugin
 /// and language, `crates/phoecord-plugins/i18n/<lang>/<plugin id>.ftl`. A plugin without a file
-/// has no strings of its own. `scripts/check_i18n.py` checks `ru`, `pl`, `es`, `tr`, and `id`
-/// against `en`.
+/// has no strings of its own. `scripts/check_i18n.py` checks `ru`, `pl`, `es`, `tr`, `id`,
+/// and `ar` against `en`.
 pub const I18N: &[(&str, &str, &str)] = &[
     (
         "permissions_viewer",
@@ -1200,6 +1200,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
         include_str!("../i18n/id/export_messages.ftl"),
     ),
     (
+        "export_messages",
+        "ar",
+        include_str!("../i18n/ar/export_messages.ftl"),
+    ),
+    (
         "file_upload",
         "en",
         include_str!("../i18n/en/file_upload.ftl"),
@@ -1228,9 +1233,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
         "file_upload",
         "id",
         include_str!("../i18n/id/file_upload.ftl"),
-        "export_messages",
+    ),
+    (
+        "file_upload",
         "ar",
-        include_str!("../i18n/ar/export_messages.ftl"),
+        include_str!("../i18n/ar/file_upload.ftl"),
     ),
     (
         "pdf_preview",
@@ -1641,6 +1648,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
         include_str!("../i18n/id/hide_media.ftl"),
     ),
     (
+        "hide_media",
+        "ar",
+        include_str!("../i18n/ar/hide_media.ftl"),
+    ),
+    (
         "mute_mass_mentions",
         "en",
         include_str!("../i18n/en/mute_mass_mentions.ftl"),
@@ -1669,6 +1681,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
         "mute_mass_mentions",
         "id",
         include_str!("../i18n/id/mute_mass_mentions.ftl"),
+    ),
+    (
+        "mute_mass_mentions",
+        "ar",
+        include_str!("../i18n/ar/mute_mass_mentions.ftl"),
     ),
     (
         "grammar_check",
@@ -1701,6 +1718,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
         include_str!("../i18n/id/grammar_check.ftl"),
     ),
     (
+        "grammar_check",
+        "ar",
+        include_str!("../i18n/ar/grammar_check.ftl"),
+    ),
+    (
         "hide_messages",
         "en",
         include_str!("../i18n/en/hide_messages.ftl"),
@@ -1731,6 +1753,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
         include_str!("../i18n/id/hide_messages.ftl"),
     ),
     (
+        "hide_messages",
+        "ar",
+        include_str!("../i18n/ar/hide_messages.ftl"),
+    ),
+    (
         "hide_channels",
         "en",
         include_str!("../i18n/en/hide_channels.ftl"),
@@ -1759,9 +1786,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
         "hide_channels",
         "id",
         include_str!("../i18n/id/hide_channels.ftl"),
-        "hide_media",
+    ),
+    (
+        "hide_channels",
         "ar",
-        include_str!("../i18n/ar/hide_media.ftl"),
+        include_str!("../i18n/ar/hide_channels.ftl"),
     ),
     (
         "replace_google_search",
@@ -4360,13 +4389,14 @@ pub const I18N: &[(&str, &str, &str)] = &[
     ("app_icon", "es", include_str!("../i18n/es/app_icon.ftl")),
     ("app_icon", "tr", include_str!("../i18n/tr/app_icon.ftl")),
     ("app_icon", "id", include_str!("../i18n/id/app_icon.ftl")),
+    ("app_icon", "ar", include_str!("../i18n/ar/app_icon.ftl")),
     ("emoji_set", "en", include_str!("../i18n/en/emoji_set.ftl")),
     ("emoji_set", "ru", include_str!("../i18n/ru/emoji_set.ftl")),
     ("emoji_set", "pl", include_str!("../i18n/pl/emoji_set.ftl")),
     ("emoji_set", "es", include_str!("../i18n/es/emoji_set.ftl")),
     ("emoji_set", "tr", include_str!("../i18n/tr/emoji_set.ftl")),
     ("emoji_set", "id", include_str!("../i18n/id/emoji_set.ftl")),
-    ("app_icon", "ar", include_str!("../i18n/ar/app_icon.ftl")),
+    ("emoji_set", "ar", include_str!("../i18n/ar/emoji_set.ftl")),
     (
         "channel_tabs",
         "en",
@@ -5360,10 +5390,11 @@ pub const I18N: &[(&str, &str, &str)] = &[
     ("no_mosaic", "es", include_str!("../i18n/es/no_mosaic.ftl")),
     ("no_mosaic", "tr", include_str!("../i18n/tr/no_mosaic.ftl")),
     ("no_mosaic", "id", include_str!("../i18n/id/no_mosaic.ftl")),
+    ("no_mosaic", "ar", include_str!("../i18n/ar/no_mosaic.ftl")),
     ("menu_rows", "en", include_str!("../i18n/en/menu_rows.ftl")),
     ("menu_rows", "ru", include_str!("../i18n/ru/menu_rows.ftl")),
     ("menu_rows", "tr", include_str!("../i18n/tr/menu_rows.ftl")),
-    ("no_mosaic", "ar", include_str!("../i18n/ar/no_mosaic.ftl")),
+    ("menu_rows", "ar", include_str!("../i18n/ar/menu_rows.ftl")),
     (
         "hide_composer_buttons",
         "en",
