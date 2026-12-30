@@ -21,3 +21,5 @@ setting-web-screen-share-audio = صوت بثك. إن أوقفت الصوت في 
 setting-web-screen-share-audio-option-discord = كما في Discord
 setting-web-screen-share-audio-option-system = كل أصوات الحاسوب ما عدا Discord، حتى عند مشاركة نافذة واحدة
 setting-web-screen-share-audio-option-off = بلا صوت
+setting-web-screen-share-app = Linux: صوت هذا التطبيق وحده، بدلًا من كل أصوات الحاسوب. يحتاج إلى pactl (PulseAudio أو PipeWire)؛ ويجب أن يكون التطبيق في هذه القائمة، فشغّل فيه صوتًا أولًا
+setting-web-screen-share-app-option-discord = من دون الاقتصار على تطبيق واحد

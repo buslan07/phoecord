@@ -10,3 +10,7 @@ setting-better-folders-icon = عرض المجلد فوق خوادمه في ال�
 setting-better-folders-icon-option-0 = أبدًا
 setting-better-folders-icon-option-1 = دائمًا
 setting-better-folders-icon-option-2 = عند فتح أكثر من مجلد
+setting-better-folders-columns = أعمدة قائمة الخوادم
+setting-better-folders-columns-option-1 = عمود واحد
+setting-better-folders-columns-option-2 = عمودان
+setting-better-folders-columns-option-3 = ثلاثة أعمدة
